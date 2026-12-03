@@ -1,0 +1,39 @@
+# Optional: runs the Signal Bot's X radar every weekday on your own xAI key and posts the digest to Slack.
+# Use it if you want the radar outside Grok Bot too. Setup: run `node bin/gtm.js setup --url ... --apply`, commit
+# radar.config.json, and add repo secrets XAI_API_KEY (required) and SLACK_WEBHOOK_URL (optional).
+name: daily-gtm-radar
+
+on:
+  schedule:
+    - cron: "0 8 * * 1-5" # 08:00 UTC, Monday to Friday
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Remembers which posts were already surfaced, so each digest only shows new people.
+      - uses: actions/cache@v4
+        with:
+          path: .radar
+          key: radar-seen-${{ github.run_id }}
+          restore-keys: radar-seen-
+      - name: Run radar
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: node bin/radar.js --config radar.config.json --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: radar-digest
+          path: out/
+          retention-days: 30

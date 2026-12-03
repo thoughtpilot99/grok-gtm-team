@@ -1,0 +1,44 @@
+{
+  "company": "Frontal",
+  "offer": "We build and run outbound and allbound GTM systems for B2B companies: signal-based lists in Clay, cold email, LinkedIn, ads and content, run as one flywheel.",
+  "proof": [
+    "GTM systems built for 400+ B2B companies",
+    "#1 Clay partner globally"
+  ],
+  "voice": "plain, direct, lowercase is fine, helpful first, sounds like an operator not a marketer",
+  "category": [
+    "outbound agency",
+    "lead generation agency",
+    "cold email agency",
+    "GTM agency",
+    "Clay agency",
+    "Clay expert"
+  ],
+  "problems": [
+    "cold email not working",
+    "outbound reply rates",
+    "need more pipeline",
+    "emails going to spam",
+    "book more meetings"
+  ],
+  "competitors": [
+    "Belkins",
+    "CIENCE",
+    "Martal",
+    "SalesHive",
+    "Apollo",
+    "Instantly"
+  ],
+  "icp": {
+    "titles": ["founder", "ceo", "head of growth", "vp sales", "head of sales", "cro", "vp marketing", "demand gen"],
+    "exclude_terms": ["we're hiring", "job opening", "apply now"],
+    "locations": []
+  },
+  "exclude_handles": ["Frontal_AI", "itsalexvacca", "MichLieben"],
+  "intents": ["ask", "switch", "pain"],
+  "lookback_hours": 24,
+  "max_leads": 8,
+  "min_score": 45,
+  "model": "grok-4.3",
+  "draft_model": "grok-4.3"
+}

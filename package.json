@@ -1,0 +1,21 @@
+{
+  "name": "grok-gtm-team",
+  "version": "0.1.0",
+  "description": "8 Grok bots that run your whole GTM. Paste your website: get your Playbook, live buyers on X, a first sequence, post ideas and a personalized 8-bot Grok pack. Drafts only, a human sends.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gtm": "bin/gtm.js"
+  },
+  "scripts": {
+    "setup": "node bin/gtm.js setup",
+    "radar": "node bin/radar.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  }
+}
