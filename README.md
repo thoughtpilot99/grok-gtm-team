@@ -30,16 +30,6 @@
 
 ---
 
-## Status
-
-| Part | Status |
-|---|---|
-| Day-1 script (Playbook, buyers on X, sequence, post ideas, filled-in bot pack) | **Tested live** on frontal.so ([results](#tested-live-on-frontal)) |
-| GTM Board sheet, Playbook check, example Playbook | **Tested** |
-| The 8-bot Grok team (install, routines, handoffs, connectors) | **Built and ready for its first live install.** Grok Bot has no public API, so the team is tested by installing it. Every risky step has a documented fallback in the [setup guide](SETUP-GUIDE.md#11-troubleshooting). |
-
----
-
 ## Why this exists
 
 Most GTM teams don't lose deals for lack of tools. They lose them **between** tools:
