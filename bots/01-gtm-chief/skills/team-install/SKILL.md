@@ -12,7 +12,7 @@ Keep every message short: one step, the exact text to paste, and what "done" loo
 ## Before you start
 
 1. Check that `/workspace/gtm-team` exists on your computer. If not, run `git clone <repo URL the human gives you> /workspace/gtm-team`. If the clone fails, say `Could not clone: <error>`, and ask the human to connect GitHub in Connect apps or make the repo public. Stop until it works.
-2. Read `/workspace/gtm-team/bots/SETUP.md` and `/workspace/gtm-team/INSTALL.md`. They are the source of truth for rooms, Board columns and routine times.
+2. Read `/workspace/gtm-team/bots/SETUP.md` and `/workspace/gtm-team/SETUP-GUIDE.md`. They are the source of truth for rooms, Board columns and routine times.
 3. Keep a checklist in this chat. Update it after every step:
 
 ```

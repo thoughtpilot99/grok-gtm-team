@@ -8,7 +8,7 @@ Time: about 20 minutes with the GTM Chief guiding you (`team-install`), or about
 
 Every bot reads and writes the same two files. Bot memory is private, so this is how the team shares one brain.
 
-1. **Playbook.** `PLAYBOOK.md` at the root of your repo. Your bots read it at /workspace/gtm-team/PLAYBOOK.md (see `INSTALL.md`). Check it, fix anything wrong, and add the proof you want the bots to use.
+1. **Playbook.** `PLAYBOOK.md` at the root of your repo. Your bots read it at /workspace/gtm-team/PLAYBOOK.md (see `SETUP-GUIDE.md`). Check it, fix anything wrong, and add the proof you want the bots to use.
 2. **GTM Board.** Upload `board/GTM-Board.xlsx` from the repo to Google Drive and open it with Google Sheets: these 6 tabs and columns are already in it (it is generated from the table below; rebuild with `node bin/gtm.js board`). Share it as Editor with your bots' account and paste the link into the Playbook. This link is your GTM Board URL: [YOUR GTM BOARD URL]
 
 | Tab | Columns |
@@ -36,7 +36,7 @@ Connect them once at the account level. See `connectors.md` for what each bot us
 
 ## 3. Create the 8 bots (15 minutes)
 
-Create each bot and connect it to the repo with the install message in `INSTALL.md`. The bot reads its `PROFILE.md`, saves its skills and creates its routines.
+Create each bot and connect it to the repo with the install message in `SETUP-GUIDE.md` (step 2). The bot reads its `PROFILE.md`, saves its skills and creates its routines.
 
 | Folder | Bot | Room |
 |---|---|---|
