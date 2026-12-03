@@ -6,7 +6,7 @@
 
 You approve one list a day. Nothing is sent without you.
 
-Free and open source, by **[Frontal](https://frontal.so)**, the GTM agency behind systems for 400+ B2B companies and the #1 Clay partner.
+Free and open source, by **[Frontal](https://frontal.so)**, the GTM agency that has worked with 300+ companies and is one of six Clay Elite Studio Partners.
 
 [Install](#install-about-20-minutes) · [The 8 bots](#the-8-bots) · [How they talk](#how-the-bots-work-together) · [What you need](#what-you-need) · [Day-1 script](#optional-the-day-1-script) · [Work with Frontal](#built-by-frontal)
 
@@ -230,6 +230,19 @@ The script prints its estimated cost. xAI charges $5 per 1,000 X posts or web se
 
 You can also put the key in a `.env` file in the repo root (git ignores it) instead of exporting it.
 
+### Tested live on Frontal (Dec 2026)
+
+We ran it on our own site: `node bin/gtm.js setup --url https://frontal.so --x itsalexvacca`.
+
+- **Time and cost:** 64 seconds, about $0.75 in xAI usage.
+- **Playbook:**
+  - offer, buyer titles (Head of Growth, CRO, VP Sales, Founder), category words, competitors, 5 pains and 10 signals
+  - 5 proof points, each one read on frontal.so; anything it couldn't verify was dropped
+- **Buyers on X:** a Founder and CEO who had posted 7 hours earlier that cold email "has had an abysmal reply rate", after 4,000+ emails. Score 71/100. The bot drafted a helpful public reply and a short DM for a human to review.
+- **Sequence and posts:** a 3-email first sequence, and 5 post ideas, each linked to the X posts it came from.
+
+Real buyers are rare and real: in a 14-day window it surfaced one strong hand-raiser, not a padded list. That is the point. The daily routine catches them as they appear.
+
 **More commands:**
 - `node bin/gtm.js setup --url ... --dry-run`: see every prompt without calling the API.
 - `node bin/gtm.js check`: check your Playbook.
@@ -271,7 +284,7 @@ Grok reads X live, and the best buying signals are people asking for help in pub
 
 ## Built by Frontal
 
-**[Frontal](https://frontal.so)** builds and runs GTM systems for B2B companies: outbound, ads, content and RevOps on one shared account list. We have built GTM systems for 400+ B2B companies, and we're the #1 Clay partner.
+**[Frontal](https://frontal.so)** builds and runs GTM systems for B2B companies: outbound, ads, content and RevOps on one shared account list. We have worked with 300+ companies, and we are one of six Clay Elite Studio Partners.
 
 This repo is a small version of what we run for clients every day. If you want the full version built and run for you, with our signal stack, our data, our copy and our team, **[book a call](https://frontal.so)**.
 

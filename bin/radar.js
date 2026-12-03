@@ -8,6 +8,12 @@ import { buildMissions, missionPrompt } from "../src/core/queries.js";
 import { runRadar } from "../src/core/radar.js";
 import { isSeen, loadSeen, markSeen, saveSeen } from "../src/core/state.js";
 import { QUIET_LINE, routinePrompt, toCsv, toMarkdown } from "../src/core/output.js";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+// Load the repo's .env (git-ignored) so XAI_API_KEY works without exporting it.
+const ENV_FILE = fileURLToPath(new URL("../.env", import.meta.url));
+if (!process.env.XAI_API_KEY && existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 
 const HELP = `Hand-Raiser Radar: finds buyers asking for what you sell on X, ranks them, drafts replies.
 

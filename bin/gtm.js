@@ -17,7 +17,7 @@ if (existsSync(join(ROOT, ".env"))) process.loadEnvFile(join(ROOT, ".env"));
 
 const HELP = `8 Grok bots that run your whole GTM.
 
-  gtm setup --url <website> [--x <handle>] [--apply] [--out out] [--days 7] [--dry-run]
+  gtm setup --url <website> [--x <handle>] [--apply] [--out out] [--days 14] [--dry-run]
       Reads your site, writes your GTM Playbook, finds live buyers on X, writes a first
       sequence and 5 post ideas, and builds your personalized 8-bot Grok pack.
       --apply also writes PLAYBOOK.md (for your bots) and radar.config.json (for the daily Action) at the repo root.
@@ -61,7 +61,7 @@ async function setup(argv) {
       url: { type: "string" },
       x: { type: "string" },
       out: { type: "string", default: "out" },
-      days: { type: "string", default: "7" },
+      days: { type: "string", default: "14" },
       "dry-run": { type: "boolean", default: false },
       apply: { type: "boolean", default: false },
       help: { type: "boolean", default: false },

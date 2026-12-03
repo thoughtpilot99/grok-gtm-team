@@ -42,7 +42,7 @@ export const INTENT_LABELS = {
 };
 
 const INTENT_BRIEF = {
-  ask: "people publicly asking for a recommendation, a vendor, a tool or an agency in this category. They are buyers raising their hand.",
+  ask: "people publicly asking for a recommendation, a vendor, a tool, an agency, or for help or tips with the problem this company solves. They are buyers raising their hand, even if they asked for a tool and this company sells a service.",
   switch: "people saying they are leaving, replacing, cancelling or looking for an alternative to one of the named competitors.",
   pain: "people complaining, in their own words, about the exact problem this company solves or about a named competitor letting them down.",
 };
@@ -62,6 +62,9 @@ export function buildSearchQueries(intent, config) {
     out.push(`${any(asks)} ${any(cats)} ${tail}`);
     out.push(`${any(cats.map((c) => `best ${c}`))} ? ${tail}`);
     if (problems.length) out.push(`${any(["who do you use for", "how do you", "any tips"])} ${any(problems)} ${tail}`);
+    // Plain-language searches: X search matches loosely, and buyers rarely type our exact category words.
+    for (const c of cats.slice(0, 3)) out.push(`recommend ${c}`);
+    for (const p of problems.slice(0, 3)) out.push(`need help ${p}`);
   }
   if (intent === "switch" && comps.length) {
     for (const comp of comps) {
@@ -71,6 +74,7 @@ export function buildSearchQueries(intent, config) {
   }
   if (intent === "pain") {
     if (problems.length) out.push(`${any(problems)} ${tail}`);
+    for (const p of problems.slice(0, 3)) out.push(p);
     if (comps.length) {
       const pains = comps.flatMap((c) => [`frustrated with ${c}`, `${c} is down`, `${c} support`]);
       out.push(`${any(pains.slice(0, 12))} ${tail}`);
@@ -111,10 +115,10 @@ export function missionPrompt(mission, config) {
     config.problems.length ? `Problems they solve: ${config.problems.join("; ")}.` : "",
     config.icp.titles.length ? `Ideal buyer titles: ${config.icp.titles.join(", ")}.` : "",
     ``,
-    `Only posts published after ${mission.since}. Start with these X searches (Latest), then try your own variations:`,
+    `Only posts published after ${mission.since}. Run at least 6 X searches (Latest). Start with these, then add your own short variations in the words buyers really use:`,
     ...mission.queries.map((s) => `- ${s}`),
     ``,
-    `Keep a post only if the AUTHOR is a potential buyer with a real need right now.`,
+    `Most results will be noise (vendors, news, unrelated posts). Ignore them and keep searching. Keep a post only if the AUTHOR is a potential buyer with a real need right now: a person or company that would pay to solve this.`,
     `Reject: vendors or agencies promoting themselves, people replying to sell, job posts, jokes, giveaways, bots, news reposts, and posts where the need is already solved.`,
     `Read the author's profile (bio) to fill title and company. If unknown, write null. Never guess or invent.`,
     ``,

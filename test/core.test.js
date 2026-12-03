@@ -36,7 +36,9 @@ test("queries: X operators, quoted phrases, no retweets", () => {
   const ask = buildSearchQueries("ask", base());
   assert.ok(ask[0].includes('"anyone recommend"'));
   assert.ok(ask[0].includes('"outbound agency"'));
-  assert.ok(ask.every((q) => q.endsWith("-is:retweet")));
+  // Boolean searches exclude retweets; plain-language searches ("recommend outbound agency") are added for loose matching.
+  assert.ok(ask.filter((q) => q.includes(" OR ")).every((q) => q.endsWith("-is:retweet")));
+  assert.ok(ask.includes("recommend outbound agency"));
   const sw = buildSearchQueries("switch", base());
   assert.equal(sw.length, 2);
   assert.ok(sw[0].includes('"alternative to Belkins"'));
