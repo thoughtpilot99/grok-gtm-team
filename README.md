@@ -262,7 +262,6 @@ examples/acme/                       a finished Playbook for a fictional company
 INSTALL.md                           clone, connect, go
 bin/gtm.js                           setup, check, board, radar
 src/                                 xAI client, X radar, Playbook builder, signal list, pack builder
-test/                                node --test against a fake xAI API
 ```
 
 ## FAQ
@@ -304,12 +303,6 @@ This repo is a small version of what we run for clients every day. If you want t
 Get one new GTM system every week in **Frontal Five**, Alex Vacca's free weekly email.
 
 ---
-
-## Tests
-
-```bash
-npm test   # runs the full Day-1 flow against a fake xAI API
-```
 
 ## License
 

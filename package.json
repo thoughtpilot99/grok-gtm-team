@@ -11,8 +11,7 @@
     "setup": "node bin/gtm.js setup",
     "radar": "node bin/radar.js",
     "board": "node bin/gtm.js board",
-    "check": "node bin/gtm.js check",
-    "test": "node --test"
+    "check": "node bin/gtm.js check"
   },
   "engines": {
     "node": ">=22"
