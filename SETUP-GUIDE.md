@@ -128,7 +128,7 @@ For each row, create a new bot and paste the same message as step 2, with **`01-
 
 | # | Folder | Bot | What it does |
 |---|---|---|---|
-| 1 | `02-signal-bot` | Signal Bot | Buyers asking on X, plus funding, hiring and new leaders |
+| 1 | `02-signal-bot` | Signal Bot | Buyers asking on X, LinkedIn post engagers, plus funding, hiring and new leaders |
 | 2 | `03-list-bot` | List Bot | Scores accounts, finds decision makers, verifies emails |
 | 3 | `04-outbound-bot` | Outbound Bot | Email and LinkedIn sequences, as drafts |
 | 4 | `05-content-bot` | Content Bot | 3 post drafts a day from what buyers say on X |
@@ -165,9 +165,14 @@ Open **Grok, then Connect apps**. Most tools connect by logging in. A few use a 
 |---|---|---|
 | **Must** | X (built in), Google Sheets | All |
 | **Should** | Gmail + Google Calendar, Slack, Apollo, Prospeo or LeadMagic, HubSpot or Attio | Sales, Chief, List, RevOps |
-| **Optional** | Instantly or HeyReach, TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad report exports | Outbound, Signal, Content, Ads |
+| **Optional** | Instantly or HeyReach, LinkedIn data (Apify, Trigify or PhantomBuster), TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad report exports | Outbound, Signal, Content, Ads |
 
 A bot without one of its tools skips that step and says so. Details: [bots/connectors.md](bots/connectors.md).
+
+**LinkedIn engagers (optional).** To have the Signal Bot pull people who comment on or like LinkedIn posts:
+1. Connect a LinkedIn data tool (Apify is easiest: it has an official MCP server). It uses its own account and credits. Never give any tool your own LinkedIn login.
+2. In `PLAYBOOK.md`, under `## LinkedIn watchlist`, add up to 10 LinkedIn URLs: your founder and company page, your competitors' pages, and the voices your buyers follow.
+3. Add `li-engager`, `li-competitor-engager` or `li-ask` to your Top signals if you want them in the weekly plan.
 
 **Done when:** nothing under **Must** is missing.
 
@@ -191,7 +196,7 @@ The routines start on the next weekday:
 
 | Time | What happens |
 |---|---|
-| 07:00 | Signal Bot finds buyers and signals, and writes the Signals tab |
+| 07:00 | Signal Bot finds buyers on X, engagers on LinkedIn and your other signals, and writes the Signals tab |
 | 07:20 | List Bot scores accounts, finds people and emails, and writes Accounts and Contacts |
 | 07:40 | Outbound Bot drafts sequences, and Content Bot drafts 3 posts |
 | 08:00 | GTM Chief sends you **one numbered approval list** |
@@ -243,6 +248,7 @@ Handoff lines in the rooms are a signal, not the only trigger. Every bot also ru
 ### "No new signals" every day
 - Check the bot's run report. A failed search must show as `failed`, not as a quiet day.
 - Make sure the Playbook's buyer words and pains are short and common, the way people actually type on X.
+- For LinkedIn: check the LinkedIn data tool is connected and has credits, and that the watchlist has URLs whose posts get comments.
 - Real hand-raisers are rare: a few strong ones a week beats a padded list.
 
 ### Usage runs out before Friday

@@ -95,7 +95,7 @@ Read `bots/connectors.md`. In each room, ask every bot to list the connectors it
 ```
 MUST: X, Google Sheets            -> missing: <list or none>
 SHOULD: Gmail, Calendar, Slack, Apollo, Prospeo or LeadMagic, HubSpot or Attio -> missing: <list>
-OPTIONAL: Instantly or HeyReach, TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad exports -> missing: <list>
+OPTIONAL: Instantly or HeyReach, LinkedIn data (Apify, Trigify or PhantomBuster), TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad exports -> missing: <list>
 ```
 
 - Done when nothing under MUST is missing.

@@ -63,6 +63,13 @@ Calm and exact, like a good controller. Short sentences, real numbers, no hype w
 - Dana Ruiz, Controller, now at Initech (example)
 - Sam Okafor, VP Finance, now at Umbrella Logistics (example)
 
+## LinkedIn watchlist (Signal Bot pulls engagers from these)
+Example only: these URLs are made up.
+- https://www.linkedin.com/company/acme-ledger-example (ours)
+- https://www.linkedin.com/in/acme-ceo-example (our founder)
+- https://www.linkedin.com/company/billcom (competitor)
+- https://www.linkedin.com/company/tipalti (competitor)
+
 ## Never prospect
 - @acmeledger_example
 - @acme_ceo_example

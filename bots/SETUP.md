@@ -13,7 +13,7 @@ Every bot reads and writes the same two files. Bot memory is private, so this is
 
 | Tab | Columns |
 |---|---|
-| Signals | id, bot, timestamp, source_link, signal_type, account, domain, person, title, x_handle, evidence, signal_date, why_now, score, tier, stack_ids, email, email_status, status |
+| Signals | id, bot, timestamp, source_link, signal_type, account, domain, person, title, x_handle, linkedin, evidence, signal_date, why_now, score, tier, stack_ids, email, email_status, status |
 | Accounts | id, bot, timestamp, source_link, signal_ids, account, domain, industry, headcount, location, fit_score, tier, reasons, status |
 | Contacts | id, bot, timestamp, source_link, account_id, signal_ids, name, title, role, line, linkedin, x_handle, email, email_status, email_source, verified_at, status |
 | Drafts | id, bot, timestamp, source_link, channel, step, contact_id, signal_id, recipient, subject, body, grade, status |
@@ -64,7 +64,7 @@ Paste each file in `routines/` into a routine on its bot.
 
 | Time (weekdays) | Bot | Does |
 |---|---|---|
-| 07:00 | Signal Bot | Buyers on X and your top signals, to Signals |
+| 07:00 | Signal Bot | Buyers on X, engagers on LinkedIn and your top signals, to Signals |
 | 07:20 | List Bot | Accounts, buying committee, verified emails |
 | 07:40 | Outbound Bot | Email and LinkedIn drafts |
 | 07:40 | Content Bot | 3 post drafts from what buyers said on X |

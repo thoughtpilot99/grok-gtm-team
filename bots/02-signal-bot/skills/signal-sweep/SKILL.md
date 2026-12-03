@@ -13,7 +13,7 @@ From the Playbook, pull [YOUR TOP SIGNALS], [YOUR ICP INDUSTRIES], [YOUR ICP COM
 
 Sweep **only** the keys named in [YOUR TOP SIGNALS]. If that list is empty, ask the operator to pick 2 to 4 keys from the cards below and stop.
 
-`x-ask`, `x-switch` and `x-pain` are signal keys too, but `hand-raiser-hunt` runs them, not this sweep. The keys are the same in the Playbook, the CLI (`src/catalog/signals.js`) and the Signals tab.
+`x-ask`, `x-switch` and `x-pain` are signal keys too, but `hand-raiser-hunt` runs them, not this sweep. `li-ask`, `li-competitor-engager` and `li-engager` run in `linkedin-engagers`. The keys are the same in the Playbook, the CLI (`src/catalog/signals.js`) and the Signals tab.
 
 ## 2. Signal cards
 
@@ -93,7 +93,7 @@ Weak: `Likely looking to scale.` (no evidence) or `Great time to reach out!` (no
 
 Write one Signals row per kept signal, using the same columns as `hand-raiser-hunt`:
 
-`id` (`SIG-YYYYMMDD-NN`), `bot` (`Signal Bot`), `timestamp`, `source_link`, `signal_type` (key from the cards), `account`, `domain`, `person` (if the signal is about a person, else empty), `title`, `x_handle`, `evidence` (quote or fact, under 200 characters), `signal_date`, `why_now`, `score`, `tier`, `stack_ids`, `email` (empty), `email_status` (empty), `status` (`new` or `watch`).
+`id` (`SIG-YYYYMMDD-NN`), `bot` (`Signal Bot`), `timestamp`, `source_link`, `signal_type` (key from the cards), `account`, `domain`, `person` (if the signal is about a person, else empty), `title`, `x_handle`, `linkedin` (profile URL if known, else empty), `evidence` (quote or fact, under 200 characters), `signal_date`, `why_now`, `score`, `tier`, `stack_ids`, `email` (empty), `email_status` (empty), `status` (`new` or `watch`).
 
 Cap: at most **12** sweep rows per run, highest score first. Then post a short summary in the chat:
 

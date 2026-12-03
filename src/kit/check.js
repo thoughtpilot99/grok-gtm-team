@@ -14,6 +14,7 @@ export const SECTIONS = [
   { heading: "Top signals (Signal Bot watches these)", bots: "Signal, GTM Chief", level: "required" },
   { heading: "Never prospect", bots: "Signal, List", level: "required" },
   { heading: "Champions and past customers (for job-change signals)", bots: "Signal (job-change play)", level: "optional" },
+  { heading: "LinkedIn watchlist (Signal Bot pulls engagers from these)", bots: "Signal (LinkedIn engagers)", level: "optional" },
   { heading: "GTM Board", bots: "all", level: "required" },
 ];
 
@@ -60,6 +61,11 @@ export function checkPlaybook(md) {
       ok = keys.length > 0 && unknown.length === 0;
       note = !keys.length ? "no signal keys picked" : unknown.length ? `unknown keys: ${unknown.join(", ")}` : `${keys.length} signals`;
     }
+    if (s.heading.startsWith("LinkedIn watchlist")) {
+      const urls = lines.filter((l) => /https:\/\/(?:www\.)?linkedin\.com\/(?:in|company)\//.test(l)).length;
+      ok = urls > 0;
+      note = ok ? `${urls} profile${urls === 1 ? "" : "s"}` : "no LinkedIn URLs yet (LinkedIn engagers stay off)";
+    }
     if (s.heading === "GTM Board") {
       ok = lines.some((l) => /https:\/\/docs\.google\.com\/spreadsheets\//.test(l));
       note = ok ? "sheet linked" : "no Google Sheets link yet (run `gtm board`, upload it, paste the link)";
@@ -72,7 +78,7 @@ export function checkPlaybook(md) {
 
 export function formatCheck({ results, ready }) {
   const mark = (r) => (r.ok ? "ok  " : r.level === "required" ? "MISS" : "todo");
-  const lines = results.map((r) => `  ${mark(r)}  ${r.heading.padEnd(56)} ${r.note}${r.ok ? "" : `  (needed by: ${r.bots})`}`);
+  const lines = results.map((r) => `  ${mark(r)}  ${r.heading.padEnd(58)} ${r.note}${r.ok ? "" : `  (needed by: ${r.bots})`}`);
   lines.push("");
   lines.push(ready ? "Ready: every required section is filled. Tell the GTM Chief: Dry run the whole team for today, no writes." : "Not ready: fill the MISS sections, or tell the GTM Chief: Run day-one-setup for https://yourcompany.com");
   return lines.join("\n");

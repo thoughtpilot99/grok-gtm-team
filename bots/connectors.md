@@ -14,6 +14,7 @@ Connect tools once in Grok (account level). Grok Bot supports the same MCP serve
 | Prospeo or LeadMagic | Find and verify work emails | List, Signal | Recommended |
 | TheirStack | Hiring and tech-stack signals | Signal | Optional |
 | PredictLeads | Funding, expansion and news signals | Signal | Optional |
+| LinkedIn data tool (Apify, Trigify or PhantomBuster) | Read-only: people who commented on or liked watchlist posts, LinkedIn ask posts | Signal | Optional |
 | Exa or Firecrawl | Company research, website changes | List, Chief | Optional |
 | HubSpot or Attio | CRM: log touches, pipeline for the scoreboard | RevOps, Sales | Recommended |
 | Instantly or HeyReach | Load email or LinkedIn drafts as paused campaigns; read deliverability | Outbound, RevOps | Optional |
@@ -24,7 +25,7 @@ Most of these publish an official MCP server. Add it in Grok's connector setting
 
 ## What we never connect
 
-No tool that can send on its own without a paused or draft step. No permission to post on X or LinkedIn. No admin rights on the ad accounts. No delete rights on the CRM.
+No tool that can send on its own without a paused or draft step. No permission to post on X or LinkedIn. Never your own LinkedIn login or session cookie: the LinkedIn data tool uses its own account, so your profile is never at risk. No admin rights on the ad accounts. No delete rights on the CRM.
 
 ## Keys
 

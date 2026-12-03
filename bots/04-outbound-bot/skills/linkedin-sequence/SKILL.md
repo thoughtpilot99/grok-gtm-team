@@ -34,6 +34,13 @@ Nothing after message 2. Silence is an answer.
 6. **Sound like the sender.** Use the Playbook voice notes. The message goes out under a real person's name.
 7. **No templates in disguise.** Two contacts should never receive the same note. Repeated text looks automated to readers and to the platform.
 
+### LinkedIn engagers go LinkedIn first
+
+When the signal is `li-ask`, `li-competitor-engager` or `li-engager`, the person met the topic on LinkedIn, so LinkedIn is the first channel and email waits.
+- The note picks up the conversation they were in: their comment, or the post's topic. Never "I saw you liked".
+- For `li-ask`, the note may answer their question in one line, with no pitch. That alone earns most connections.
+- In the Drafts tab, give the email steps a start day 5 days after the note, so a person who accepts and replies on LinkedIn never also gets cold email.
+
 ## 3. Daily limits for any loaded campaign
 
 Conservative defaults per LinkedIn account. If the Playbook sets lower numbers, the Playbook wins.

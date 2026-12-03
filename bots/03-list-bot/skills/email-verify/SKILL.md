@@ -26,7 +26,7 @@ Take each contact up these steps in order. Stop as soon as a step settles it.
 
 ### Step 2: find
 
-Ask the first provider with full name plus the company domain from the Accounts row. Add the LinkedIn URL when the provider accepts it, because it narrows the match.
+Ask the first provider with full name plus the company domain from the Accounts row. Add the LinkedIn URL when the provider accepts it, because it narrows the match. For LinkedIn engagers the URL is already in the Signals row: Prospeo and LeadMagic can find the email from the URL alone when the company domain is unknown.
 
 No result? Ask the other provider once, if connected. No result again? The status is `not found`. Two misses end the search.
 

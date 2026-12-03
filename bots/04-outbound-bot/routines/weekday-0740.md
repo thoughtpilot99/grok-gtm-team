@@ -17,7 +17,7 @@ Budget for this run: at most 25 contacts, at most 1 source-link check per contac
 3. For each contact, load its signal row (Signals tab) and account row (Accounts tab). If the signal id is missing or the signal is older than 90 days, do not draft; list the contact for List Bot.
 4. Run `skills/personalization/SKILL.md` to get the first line from the real signal.
 5. Run `skills/sequence-writer/SKILL.md`: 4-step email sequence, ATL or BTL by title. Use only facts from the Playbook, the signal row and the contact row.
-6. If the contact has a LinkedIn URL, run `skills/linkedin-sequence/SKILL.md`: connection note plus 2 messages.
+6. If the contact has a LinkedIn URL, run `skills/linkedin-sequence/SKILL.md`: connection note plus 2 messages. For LinkedIn engager signals (`li-*`), LinkedIn goes first and the email steps start 5 days later.
 7. Run `skills/copy-check/SKILL.md` on every draft. Fix once. Still failing: status `blocked` with the reason.
 8. Write one row per step to the Drafts tab: id, bot = Outbound Bot, timestamp, contact id, signal id, channel (email or linkedin), step, subject, body, source links, status = `needs approval` or `blocked`.
 9. Only if Instantly is connected: create or update an Instantly campaign named `DRAFT <date> Outbound Bot` with the email steps, and leave it as a draft or paused. Only if HeyReach is connected: do the same with the LinkedIn steps, paused. Do not add leads to an active campaign. Do not start, resume or schedule anything. If neither is connected, skip this step and say `not loaded: no sequencer connected`.

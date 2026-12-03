@@ -64,7 +64,7 @@ Every item links to its source: the post, the job listing, the press release. If
 | | Bot | Room | Every day it... | Tools |
 |---|---|---|---|---|
 | 01 | **GTM Chief** | Both | Sets up the team, writes your Playbook from your website, sends one 8:00 approval list, keeps the Corrections log, picks the week's plays | Playbook, Google Sheets, Slack |
-| 02 | **Signal Bot** | Demand | Finds buyers asking on X (asking for a recommendation, leaving a competitor, venting the pain), plus funding, sales hiring, new leaders, champion moves and tech changes, scored by timing | Grok X search, TheirStack, PredictLeads, Apollo |
+| 02 | **Signal Bot** | Demand | Finds buyers asking on X (asking for a recommendation, leaving a competitor, venting the pain), people who comment on or like your, your competitors' and your category's LinkedIn posts, plus funding, sales hiring, new leaders, champion moves and tech changes, scored by timing | Grok X search, Apify (LinkedIn), TheirStack, PredictLeads, Apollo |
 | 03 | **List Bot** | Demand | Scores each account against your ideal customer (Tier A, B, C), finds 1 to 3 decision makers and verifies their emails. Never guesses an email. | Apollo, Prospeo or LeadMagic, Exa |
 | 04 | **Outbound Bot** | Demand | Writes 4-step email and LinkedIn sequences that open with the real reason to reach out now, and checks every draft | Instantly or HeyReach (paused) |
 | 05 | **Content Bot** | Demand | Turns what your buyers asked and argued about on X this week into 3 post drafts in your founder's voice | Grok X search, Typefully |
@@ -138,7 +138,7 @@ The Chief writes your Playbook, helps you set up the GTM Board, installs the oth
 | **Required** | A Grok plan with **Grok Bot** (X Premium, Super or Ultra, or SuperGrok) | Your plan |
 | | GitHub account, Google account (for the GTM Board sheet) | Free |
 | **Recommended** | Gmail + Calendar, Slack, Apollo, Prospeo or LeadMagic, HubSpot or Attio | Free tiers |
-| **Optional** | Instantly or HeyReach, TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad exports | Paid or free tiers |
+| **Optional** | Instantly or HeyReach, LinkedIn data (Apify, Trigify or PhantomBuster), TheirStack, PredictLeads, Exa or Firecrawl, Typefully, ad exports | Paid or free tiers |
 
 **API keys:**
 - **The bots need none.** X search and the AI come with your Grok plan.
@@ -205,7 +205,8 @@ Every Monday the GTM Chief picks the week's plays from your signals:
 
 | Play | Fires when |
 |---|---|
-| Answer the asker | Someone asks on X, is leaving a competitor, or vents the pain |
+| Answer the asker | Someone asks on X or LinkedIn, is leaving a competitor, or vents the pain |
+| Join the conversation | Someone comments on your, a competitor's or a category voice's LinkedIn post |
 | Fresh budget | Funding or expansion |
 | First 90 days | A new leader in your buyer's seat |
 | Familiar face | A champion moved to a new company |
@@ -235,6 +236,9 @@ assets/                              Frontal logos
 
 **Will it send emails or post on X by itself?**
 No. Every bot drafts only. You approve in the 8:00 list.
+
+**Does it work on LinkedIn too?**
+Yes, for finding and writing. The Signal Bot pulls people who commented on or liked posts from your LinkedIn watchlist (your posts, competitors' posts, category voices) and LinkedIn posts asking for a recommendation. It scores them, and they flow to List and Outbound like X buyers, with LinkedIn messages drafted first. Grok can't read LinkedIn on its own, so this needs a LinkedIn data tool such as Apify, Trigify or PhantomBuster, connected with that tool's own account. Nothing ever likes, comments or connects for you. The Day-1 script and the GitHub Action stay X only.
 
 **Is there an API to install the bots automatically?**
 Not yet. Grok Bot has no public API, so you install each bot by pasting one message, and the GTM Chief guides you.

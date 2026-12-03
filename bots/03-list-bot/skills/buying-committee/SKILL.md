@@ -17,7 +17,7 @@ Every person you pick fills one seat. Write the seat name in the `role` column e
 
 | Seat (`role`) | Who sits here | Why we want them |
 |---|---|---|
-| `signal person` | the person named in the Signals row: a hand-raiser, a new leader, a returning champion | they have already shown the need, so they go first whenever their title fits |
+| `signal person` | the person named in the Signals row: a hand-raiser, a LinkedIn engager, a new leader, a returning champion | they have already shown the need, so they go first whenever their title fits |
 | `champion` | the head or director of the team that [YOUR OFFER] helps | owns the problem day to day and runs the evaluation |
 | `economic buyer` | the VP, C-level, founder or owner above that team | approves the budget |
 | `user` | a manager, lead or senior individual contributor in that team | lives with the problem and can pull the champion in |
@@ -44,6 +44,8 @@ Smaller companies collapse the seats into fewer people. Larger ones spread them 
 Hard caps: Tier A at most 3 people, Tier B at most 2. The signal person counts toward the cap.
 
 ## 4. Search and filter
+
+**Signal person first.** If the Signals row has a `linkedin` URL (LinkedIn engagers), look that person up in Apollo by the URL to get the company domain and current title. Use them as the `signal person`. Do not search for them again by name.
 
 1. **Search wide by function.** Query Apollo by company domain, with [YOUR ICP TITLES] and the seniority levels for the seats you need. Search by function as well as exact title, so "Head of Growth" and "VP Marketing" both come back when they run the same team.
 2. **Current only.** Keep people whose current employer is the account. Drop anyone whose role there has ended.

@@ -1,6 +1,6 @@
 ---
 name: signal-scoring
-description: Score buying signals 0-100 for timing and stack them per account, then set the priority tier (Hot, Warm, Watch) that decides what goes to List Bot today. Use after hand-raiser-hunt and signal-sweep, before writing Signals rows, or when the operator asks how hot an account is or why one signal ranks above another. Uses only signals already on the record; never adds one.
+description: Score buying signals 0-100 for timing and stack them per account, then set the priority tier (Hot, Warm, Watch) that decides what goes to List Bot today. Use after hand-raiser-hunt, linkedin-engagers and signal-sweep, before writing Signals rows, or when the operator asks how hot an account is or why one signal ranks above another. Uses only signals already on the record; never adds one.
 ---
 
 # Signal scoring
@@ -40,7 +40,7 @@ Ripeness is measured from the signal date in the source, never from the day you 
 | `event` | 30 (speaking: 35) | more than 21 days before the event | 21 days before to 7 days after | 8 to 30 days after | 30 days after the event |
 | `layoffs` | 25 | days 0 to 13 | days 14 to 45 | days 46 to 60 | 60 days |
 
-`x-ask`, `x-switch` and `x-pain` arrive with the hunt score from `hand-raiser-hunt` (45 to 100). That score already rewards recency, so take it as the signal score and skip this step.
+`x-ask`, `x-switch` and `x-pain` arrive with the hunt score from `hand-raiser-hunt` (45 to 100). That score already rewards recency, so take it as the signal score and skip this step. The same goes for `li-ask`, `li-competitor-engager` and `li-engager`, which arrive scored from `linkedin-engagers` (40 to 100). A LinkedIn engager expires after 30 days.
 
 Signal score = weight x factor, rounded to a whole number. The Playbook Corrections log may change any weight, factor or window. When it does, use its values.
 
@@ -52,7 +52,7 @@ Gather this run's signals and any Signals tab rows on the same account from the 
 
 1. **Anchor:** start from the highest signal score on the account.
 2. **Agreement:** add **+8** for each other signal of a different key, up to **+24**. Two rows of the same key (two articles about one round) count once; keep the stronger.
-3. **Who and why:** if the account has at least one person-level signal (`x-ask`, `x-switch`, `x-pain`, `new-exec`, `job-change`, `competitor-complaint`, `event`) and at least one company-level signal, add **+6**. You know the reason and the person to say it to.
+3. **Who and why:** if the account has at least one person-level signal (`x-ask`, `x-switch`, `x-pain`, `li-ask`, `li-competitor-engager`, `li-engager`, `new-exec`, `job-change`, `competitor-complaint`, `event`) and at least one company-level signal, add **+6**. You know the reason and the person to say it to.
 4. Cap at 100.
 
 Write the stacked result in `score` on every row of that account, and put the other row ids in `stack_ids`.

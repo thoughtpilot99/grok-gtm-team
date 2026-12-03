@@ -29,6 +29,11 @@ Evidence is better the closer it sits to the person. Start at the top rung and s
 
 The rung must match the signal row. If the signal is "opened three SDR roles", the opener is about those roles. A podcast the contact did last year is not today's reason.
 
+**LinkedIn engagers** (`li-ask`, `li-competitor-engager`, `li-engager`):
+- A comment is rung 1: their own words. Answer the point they made, and quote at most 12 words of it.
+- A like is weak. Open on the topic of the post, never on the like itself. Write "the debate about X this week", not "I saw you liked".
+- On a competitor's post, talk about the problem, not the competitor, and never mention that you track who engages with them.
+
 ## 2. Choose pinned or framed
 
 | Opener | What it does | Use it when |
@@ -65,6 +70,7 @@ If no pain in the Playbook follows from the evidence, the signal is not a reason
 - Empty praise ("Love your content", "Great growth").
 - Quoting a post you did not open, or quoting more than 12 words.
 - Inventing a reaction ("Your post made me laugh") the sender did not have.
+- Saying you saw someone like, react to or view a post ("I noticed you liked..."). It reads as surveillance.
 - Presenting a signal older than 90 days as new.
 
 ## Output format

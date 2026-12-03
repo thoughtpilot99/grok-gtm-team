@@ -1,11 +1,14 @@
 // The signal list every Playbook picks its top 10 from. Same keys as Signal Bot's skills:
-// x-ask / x-switch / x-pain run in `hand-raiser-hunt`; everything else runs in `signal-sweep`.
+// x-ask / x-switch / x-pain run in `hand-raiser-hunt`; li-* run in `linkedin-engagers`; everything else runs in `signal-sweep`.
 // Built from Frontal's 70 Signals and 37 Sales Triggers. `x` = Grok can spot it in public X posts.
 
 export const SIGNALS = [
   { id: "x-ask", group: "Intent on X", name: "Asking on X for a recommendation in our category", why_now: "They are choosing a vendor this week.", source: "x_search", skill: "hand-raiser-hunt", x: true },
   { id: "x-switch", group: "Intent on X", name: "Leaving or replacing a competitor, said on X", why_now: "Budget exists and the incumbent is losing.", source: "x_search", skill: "hand-raiser-hunt", x: true },
   { id: "x-pain", group: "Intent on X", name: "Complaining on X about the problem we solve", why_now: "The pain is loud enough to post about.", source: "x_search", skill: "hand-raiser-hunt", x: true },
+  { id: "li-ask", group: "Intent on LinkedIn", name: "Posting on LinkedIn for a recommendation or alternative in our category", why_now: "They are choosing a vendor this week.", source: "linkedin_tool", skill: "linkedin-engagers", x: false },
+  { id: "li-competitor-engager", group: "Intent on LinkedIn", name: "Commented on or liked a competitor's LinkedIn post", why_now: "They are looking at the category right now.", source: "linkedin_tool", skill: "linkedin-engagers", x: false },
+  { id: "li-engager", group: "Intent on LinkedIn", name: "Commented on or liked our or a category voice's LinkedIn post", why_now: "The topic matters to them this week, and they know our name.", source: "linkedin_tool", skill: "linkedin-engagers", x: false },
   { id: "competitor-complaint", group: "Intent on X", name: "Someone at an ICP account complains about a competitor", why_now: "Unhappy customers look for alternatives.", source: "x_search", skill: "signal-sweep", x: true },
   { id: "funding", group: "Money", name: "Raised a priced round in the last 90 days", why_now: "New budget and new growth targets.", source: "predictleads", skill: "signal-sweep", x: true },
   { id: "expansion", group: "Money", name: "New region, office, product line or acquisition", why_now: "They need pipeline where they have none.", source: "predictleads", skill: "signal-sweep", x: true },

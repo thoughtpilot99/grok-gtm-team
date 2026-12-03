@@ -37,10 +37,12 @@ A play is a repeatable answer to one kind of signal: who we look for, who on the
 | 7 | Something new shipped | `new-product`, `website-change`, `tech-adoption` | Signal, List, Outbound, Ads | drafts that tie the change to one pain, and any audience file |
 | 8 | Same targets, fewer people | `layoffs` | Signal, List, Outbound | every draft line by line; tone must stay calm and never mention the cuts first |
 | 9 | Meet in the room | `event` | Signal, List, Outbound, Content | meeting-ask drafts before the event and the follow-up drafts after it |
+| 10 | Join the conversation | `li-ask`, `li-competitor-engager`, `li-engager` | Signal, List, Outbound, Content | LinkedIn notes that pick up the post or comment (never "I saw you liked"), and any post written on the topic they engaged with |
 
 Notes on the plays:
 - Play 1 always runs, because `hand-raiser-hunt` runs every weekday. Count it as a play only when it gets extra budget this week.
 - Play 4 needs the "Champions and past customers" section of the Playbook. If it is empty, do not plan play 4. Ask for names instead.
+- Play 10 needs a LinkedIn data tool and URLs in the Playbook's LinkedIn watchlist. If either is missing, do not plan it.
 - Play 8 is sensitive. Plan it only if the human has approved it in the Playbook or the Corrections log.
 
 ## Default budgets (change them in the Playbook)

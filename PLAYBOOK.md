@@ -38,13 +38,19 @@ Fill this in by telling the GTM Chief `Run day-one-setup for https://yourcompany
 (2 or 3 sentences on how we write.)
 
 ## Top signals (Signal Bot watches these)
-1. `key`: why it fits us. (Pick up to 10 keys from Signal Bot's `signal-sweep` library or `x-ask`, `x-switch`, `x-pain`. The GTM Chief can choose them for you.)
+1. `key`: why it fits us. (Pick up to 10 keys from Signal Bot's `signal-sweep` library or `x-ask`, `x-switch`, `x-pain`, `li-ask`, `li-competitor-engager`, `li-engager`. The GTM Chief can choose them for you.)
 
 ## Champions and past customers (for job-change signals)
 - (names and companies)
 
 ## Never prospect
 - (your own team's X handles and domains, current customers, open deals)
+
+## LinkedIn watchlist (Signal Bot pulls engagers from these)
+Needs a LinkedIn data connector (Apify, Trigify or PhantomBuster). Up to 10 public profile or company page URLs.
+- (Ours: founder profile URL, company page URL)
+- (Competitors: their company pages and founders)
+- (Category voices: people our buyers follow)
 
 ## Outreach categories
 | Category | They know us? | What it is | Draft style |

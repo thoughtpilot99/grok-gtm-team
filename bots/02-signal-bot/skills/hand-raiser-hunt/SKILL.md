@@ -83,6 +83,7 @@ Then write one Signals row per person:
 | person | display name |
 | title | from bio, or `unknown` |
 | x_handle | @handle |
+| linkedin | empty (List Bot fills it) |
 | evidence | the exact quote, under 200 characters |
 | signal_date | post date |
 | why_now | the need in one line, from the post only |
