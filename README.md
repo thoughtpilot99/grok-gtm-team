@@ -8,7 +8,7 @@ You approve one list a day. Nothing is sent without you.
 
 Free and open source, by **[Frontal](https://frontal.so)**, the GTM agency behind systems for 400+ B2B companies and the #1 Clay partner.
 
-[Install](#install-in-45-minutes) · [The 8 bots](#the-8-bots) · [How they talk](#how-the-bots-work-together) · [What you need](#what-you-need) · [Day-1 script](#optional-the-day-1-script) · [Work with Frontal](#built-by-frontal)
+[Install](#install-about-20-minutes) · [The 8 bots](#the-8-bots) · [How they talk](#how-the-bots-work-together) · [What you need](#what-you-need) · [Day-1 script](#optional-the-day-1-script) · [Work with Frontal](#built-by-frontal)
 
 </div>
 
@@ -148,18 +148,33 @@ Each bot skips the step and tells you if a tool is missing:
 
 That covers finding buyers, outreach drafts, reply handling and the Friday report.
 
-## Install (in 45 minutes)
+## Install (about 20 minutes)
 
-Full steps with copy-paste messages: **[INSTALL.md](INSTALL.md)**.
+You create one bot. The GTM Chief walks you through the rest and checks every step. Full steps: **[INSTALL.md](INSTALL.md)**.
 
-1. **Copy the repo.** Click **Use this template**, make it private and connect GitHub in Grok (5 min).
-2. **Write your Playbook.** Create the GTM Chief bot and tell it `Run day-one-setup for https://yourcompany.com`. Check what it writes (10 min).
-3. **Install the other 7 bots.** Paste the install message from `INSTALL.md` into each new bot. Each one clones the repo to `/workspace/gtm-team`, takes on its `PROFILE.md`, saves its skills and creates its routines (15 min).
-4. **Connect the team.** Make the Demand room and the Revenue room, and create the GTM Board sheet. See [bots/SETUP.md](bots/SETUP.md) (10 min).
-5. **Connect your tools.** See [bots/connectors.md](bots/connectors.md) (5 min).
-6. **Test it.** Tell the Chief `Dry run the whole team for today, no writes.` Each bot reports what it would do and which tool it is missing.
+1. **Copy the repo.** Click **Use this template**. Make it private and connect GitHub in Grok, or keep it public.
+2. **Create the GTM Chief.** Paste the install message from `INSTALL.md` into a new Grok bot.
+3. **Tell it:** `Run day-one-setup for https://yourcompany.com, then set up my team.`
 
-From then on, your only job is answering the 8:00 list.
+The Chief then:
+- writes your Playbook from your website and asks you to confirm it
+- has you upload the ready-made GTM Board and checks every tab
+- hands you the install message for each of the other 7 bots and checks each one
+- runs a roll call in both group chats
+- lists the connectors you're missing, by MUST, SHOULD and OPTIONAL
+- runs a dry run of the whole team
+
+It keeps a checklist, so you can stop and continue later. After that, your only job is answering the 8:00 list.
+
+### What's in the setup kit
+
+| | What | Why |
+|---|---|---|
+| `board/GTM-Board.xlsx` | The GTM Board, ready to upload to Google Drive: 6 tabs with the right columns, frozen headers and a "Start here" tab | No sheet to build by hand. It's generated from `bots/SETUP.md`, so it always matches what the bots write |
+| `board/csv/` | One CSV per tab | If you prefer File, then Import |
+| `examples/acme/PLAYBOOK.md` | A finished Playbook for a fictional company | Shows what "good" looks like before you write yours |
+| `node bin/gtm.js check` | Checks your Playbook section by section: `ok`, `MISS` or `todo` | Finds the gaps before a bot stops on them |
+| GTM Chief `team-install` skill | Guided setup with a checklist, roll call and dry run | The difference between installed and working |
 
 ## Rules every bot follows
 
@@ -213,8 +228,12 @@ You get, in `out/<company>/`:
 
 The script prints its estimated cost. xAI charges $5 per 1,000 X posts or web searches, plus tokens.
 
+You can also put the key in a `.env` file in the repo root (git ignores it) instead of exporting it.
+
 **More commands:**
 - `node bin/gtm.js setup --url ... --dry-run`: see every prompt without calling the API.
+- `node bin/gtm.js check`: check your Playbook.
+- `node bin/gtm.js board`: rebuild the GTM Board after editing `bots/SETUP.md`.
 - `node bin/gtm.js radar`: the Signal Bot's X radar on its own. `.github/workflows/daily-gtm.yml` runs it every weekday and can post to Slack.
 
 ## Repo map
@@ -225,8 +244,10 @@ bots/
   SETUP.md                           rooms, GTM Board columns, routine times, rules
   connectors.md                      which bot uses which tool
 PLAYBOOK.md                          the one file every bot reads
+board/                               GTM-Board.xlsx + one CSV per tab, ready to upload
+examples/acme/                       a finished Playbook for a fictional company
 INSTALL.md                           clone, connect, go
-bin/gtm.js                           Day-1 script and daily radar
+bin/gtm.js                           setup, check, board, radar
 src/                                 xAI client, X radar, Playbook builder, signal list, pack builder
 test/                                node --test against a fake xAI API
 ```

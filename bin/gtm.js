@@ -3,12 +3,17 @@
 //   gtm setup --url https://yourcompany.com [--x yourhandle]   Day 1: Playbook, live buyers, sequence, post ideas, personalized bot pack
 //   gtm radar [--config radar.config.json]                    Daily: the Signal Bot's X radar (same flags as before)
 import { parseArgs } from "node:util";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const BOTS_DIR = join(HERE, "..", "bots");
+const ROOT = join(HERE, "..");
+const BOTS_DIR = join(ROOT, "bots");
+
+// Load ./.env if present (git ignores it), so XAI_API_KEY can live in a file instead of the shell.
+if (existsSync(join(ROOT, ".env"))) process.loadEnvFile(join(ROOT, ".env"));
 
 const HELP = `8 Grok bots that run your whole GTM.
 
@@ -17,16 +22,28 @@ const HELP = `8 Grok bots that run your whole GTM.
       sequence and 5 post ideas, and builds your personalized 8-bot Grok pack.
       --apply also writes PLAYBOOK.md (for your bots) and radar.config.json (for the daily Action) at the repo root.
 
+  gtm board [--out board]
+      Builds the GTM Board: GTM-Board.xlsx (upload to Google Drive, it opens with all 6 tabs)
+      plus one CSV per tab. Columns come straight from bots/SETUP.md.
+
+  gtm check [--playbook PLAYBOOK.md]
+      Checks your Playbook section by section and says what each bot is still missing.
+
   gtm radar [--config radar.config.json] [...]
       The Signal Bot's daily X radar. Run "gtm radar --help" for its flags.
 
-Env: XAI_API_KEY (required for real runs)`;
+Env: XAI_API_KEY for setup and radar (shell, or a .env file in the repo root)`;
 
 const [cmd, ...rest] = process.argv.slice(2);
 
 if (cmd === "radar") {
   process.argv = [process.argv[0], process.argv[1], ...rest];
   await import("./radar.js");
+} else if (cmd === "board" || cmd === "check") {
+  await (cmd === "board" ? board : check)(rest).catch((err) => {
+    console.error(`✗ ${err.message}`);
+    process.exit(1);
+  });
 } else if (cmd === "setup") {
   await setup(rest).catch((err) => {
     console.error(`✗ ${err.message}`);
@@ -87,8 +104,7 @@ async function setup(argv) {
     const rc = toRadarConfig(p);
     const keep = ["company", "offer", "proof", "voice", "category", "problems", "competitors", "icp", "exclude_handles", ...Object.keys(DEFAULTS)];
     await writeFile(join(HERE, "..", "PLAYBOOK.md"), files["PLAYBOOK.md"]);
-    await writeFile(join(HERE, "..", "radar.config.json"), JSON.stringify(Object.fromEntries(keep.map((k) => [k, rc[k]])), null, 2) + "
-");
+    await writeFile(join(HERE, "..", "radar.config.json"), JSON.stringify(Object.fromEntries(keep.map((k) => [k, rc[k]])), null, 2) + "\n");
   }
   await writeFile(join(dir, "playbook.json"), JSON.stringify(p, null, 2));
   await writeFile(join(dir, "buyers.md"), buyersMd(r.buyers, p.company));
@@ -106,4 +122,26 @@ async function setup(argv) {
   console.log(`  Est. cost:     ${usd(r.cost.total_usd_est)}`);
   if (r.errors.length) console.log(`  Errors:        ${r.errors.map((e) => `${e.part}: ${e.error}`).join("; ")}`);
   console.error(`· Done in ${Math.round((Date.now() - started) / 1000)}s. Files in ${dir}`);
+}
+
+async function board(argv) {
+  const { values: a } = parseArgs({ args: argv, options: { out: { type: "string", default: join(ROOT, "board") } } });
+  const { buildBoardXlsx, boardCsvs } = await import("../src/kit/board.js");
+  const setupMd = await readFile(join(BOTS_DIR, "SETUP.md"), "utf8");
+  await mkdir(join(a.out, "csv"), { recursive: true });
+  await writeFile(join(a.out, "GTM-Board.xlsx"), buildBoardXlsx(setupMd));
+  for (const [name, text] of Object.entries(boardCsvs(setupMd))) await writeFile(join(a.out, "csv", name), text);
+  console.log(`GTM Board written to ${a.out}/GTM-Board.xlsx (+ csv/). Upload it to Google Drive, open with Google Sheets, share it with your bots' account, and paste the link into PLAYBOOK.md.`);
+}
+
+async function check(argv) {
+  const { values: a } = parseArgs({ args: argv, options: { playbook: { type: "string", default: join(ROOT, "PLAYBOOK.md") } } });
+  const { checkPlaybook, formatCheck } = await import("../src/kit/check.js");
+  const md = await readFile(a.playbook, "utf8").catch(() => {
+    throw new Error(`No Playbook at ${a.playbook}.`);
+  });
+  const r = checkPlaybook(md);
+  console.log(`Playbook check: ${a.playbook}\n`);
+  console.log(formatCheck(r));
+  if (!r.ready) process.exitCode = 2;
 }

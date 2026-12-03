@@ -2,14 +2,14 @@
 
 8 Grok bots that run your whole GTM for [YOUR COMPANY]: find buyers, reach them, answer them, report results. Drafts only. A human approves every send.
 
-Time: about 45 minutes once. Needs a Grok plan that includes Grok Bot (Premium, Super or Ultra on X, or a SuperGrok tier).
+Time: about 20 minutes with the GTM Chief guiding you (`team-install`), or about 45 by hand. Needs a Grok plan that includes Grok Bot (Premium, Super or Ultra on X, or a SuperGrok tier).
 
 ## 1. The two shared files (10 minutes)
 
 Every bot reads and writes the same two files. Bot memory is private, so this is how the team shares one brain.
 
 1. **Playbook.** `PLAYBOOK.md` at the root of your repo. Your bots read it at /workspace/gtm-team/PLAYBOOK.md (see `INSTALL.md`). Check it, fix anything wrong, and add the proof you want the bots to use.
-2. **GTM Board.** Create a Google Sheet with these 6 tabs and first-row columns. This link is your GTM Board URL: [YOUR GTM BOARD URL]
+2. **GTM Board.** Upload `board/GTM-Board.xlsx` from the repo to Google Drive and open it with Google Sheets: these 6 tabs and columns are already in it (it is generated from the table below; rebuild with `node bin/gtm.js board`). Share it as Editor with your bots' account and paste the link into the Playbook. This link is your GTM Board URL: [YOUR GTM BOARD URL]
 
 | Tab | Columns |
 |---|---|
